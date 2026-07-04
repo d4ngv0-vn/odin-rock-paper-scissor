@@ -23,17 +23,25 @@ const winnerAnnounce = (winner = 'human', firstChoice, secondChoice) => {
     console.log(`${winner} win! ${firstChoice} beats ${secondChoice}`);
 }
 
+const winnerRoundAnnounce = (winner = 'human', firstChoice, secondChoice) => {
+    return `${winner} win! ${firstChoice} beats ${secondChoice}`;
+}
+
 const playRound = (humanChoice = 'rock', computerChoice) => {
     humanChoice = humanChoice.toLowerCase();
     if ( (humanChoice == 'rock' && computerChoice == 'scissor') || (humanChoice == 'scissor' && computerChoice == 'paper') || (humanChoice == 'paper' && computerChoice == 'rock') ) {
-        winnerAnnounce('human', humanChoice, computerChoice);
         humanScore++;
+        return winnerRoundAnnounce('human', humanChoice, computerChoice);
     } else if ( (humanChoice == 'rock' && computerChoice == 'paper') || (humanChoice == 'scissor' && computerChoice == 'rock') || (humanChoice == 'paper' && computerChoice == 'scissor') ) {
-        winnerAnnounce('computer', computerChoice, humanChoice);
         computerScore++;
+        return winnerRoundAnnounce('computer', computerChoice, humanChoice);
     } else {
-        console.log('It\'s a draw');
+        return 'It\'s a draw!';
     }
+}
+
+const scoreAnnounce = () => {
+    return `human: ${humanScore}, computer: ${computerScore}`;
 }
 
 const resultAnnounce = () => {
@@ -42,6 +50,10 @@ const resultAnnounce = () => {
 
 const finalResultAnnounce = () => {
     console.log(`Winner is ${humanScore > computerScore? 'human' : humanScore < computerScore ? 'computer' : 'none' }! ${humanScore > computerScore? 'Congratulation!!!' : humanScore < computerScore? 'Good luck next time.' : 'It\'s a draw!' }`);
+}
+
+const finalResultAnnounceTxt = () => {
+    return `Final winner is ${humanScore > computerScore? 'human' : humanScore < computerScore ? 'computer' : 'none' }! ${humanScore > computerScore? 'Congratulation!!!' : humanScore < computerScore? 'Good luck next time.' : 'It\'s a draw!' }`;
 }
 
 const playGame = (maxRound = 5) => {
@@ -60,6 +72,59 @@ const playGame = (maxRound = 5) => {
 
 let humanScore = 0;
 let computerScore = 0;
+let finalScore = 5;
 
-playGame(5);
+const rockBtn = document.getElementById('rock');
+const paperBtn = document.getElementById('paper');
+const scissorBtn = document.getElementById('scissor');
+const btns = document.querySelectorAll('.btn');
 
+
+const roundResult = document.getElementById('roundResult');
+const scoreTxt = document.getElementById('score');
+const resultTxt = document.getElementById('result');
+
+const winnerCheck = () => {
+    return humanScore >= 5 || computerScore >= 5;
+}
+
+const updateUI = () => {
+    scoreTxt.textContent = scoreAnnounce();
+}
+
+rockBtn.addEventListener('click', () => {
+    const result = playRound('rock', getComputerChoice());
+    roundResult.textContent = result;
+    if (humanScore >= finalScore || computerScore >= finalScore) {
+        resultTxt.textContent = finalResultAnnounceTxt();
+        btns.forEach((btn) => {
+            btn.disabled = true;
+        })
+    }
+    updateUI();
+});
+
+paperBtn.addEventListener('click', () => {
+    const result = playRound('paper', getComputerChoice());
+    roundResult.textContent = result;
+    if (humanScore >= finalScore || computerScore >= finalScore) {
+        resultTxt.textContent = finalResultAnnounceTxt();
+        btns.forEach((btn) => {
+            btn.disabled = true;
+        })
+    }
+    updateUI();
+});
+
+scissorBtn.addEventListener('click', () => {
+    const result = playRound('scissor', getComputerChoice());
+    roundResult.textContent = result;
+    if (humanScore >= finalScore || computerScore >= finalScore) {
+        resultTxt.textContent = finalResultAnnounceTxt();
+        btns.forEach((btn) => {
+            btn.disabled = true;
+        })
+    }
+    updateUI();
+
+});
